@@ -1,0 +1,17 @@
+Question 1: Which classes are aggregates of other classes?
+Cart aggregates Media objects, Store aggregates Media objects, Book aggregates author names, and CompactDisc aggregates Track objects.
+
+Question 2: If the passing object is not an instance of Media, what happens when overriding equals()?
+The method should return false. Checking with instanceof before casting prevents ClassCastException.
+
+Question 3: What class should implement Comparable if Comparable is used for sorting media?
+Media should implement Comparable because every Book, CD and DVD is handled as a Media in the cart.
+
+Question 4: How should compareTo() be implemented for title then cost?
+compareTo() should first compare titles alphabetically. If titles are equal, it should compare cost in descending order.
+
+Question 5: Can Comparable support two ordering rules at once?
+No. Comparable defines one natural ordering. Multiple orderings should be implemented with Comparator objects.
+
+Question 6: How can DVDs have a different ordering rule?
+Create a DVD-specific Comparator or override compareTo in a DVD-specific hierarchy only when the collection is known to contain DVDs. A Comparator is cleaner when the cart stores general Media.
