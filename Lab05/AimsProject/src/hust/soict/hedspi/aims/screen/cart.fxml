@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="hust.soict.hedspi.aims.screen.CartScreenController">
+    <top>
+        <Label text="CART" />
+    </top>
+    <center>
+        <TableView fx:id="tblMedia">
+            <columns>
+                <TableColumn fx:id="colMediaTitle" text="Title" />
+                <TableColumn fx:id="colMediaCategory" text="Category" />
+                <TableColumn fx:id="colMediaCost" text="Cost" />
+            </columns>
+        </TableView>
+    </center>
+    <right>
+        <VBox spacing="8">
+            <Button fx:id="btnPlay" text="Play" />
+            <Button fx:id="btnRemove" text="Remove" />
+            <Button fx:id="btnPlaceOrder" text="Place Order" />
+        </VBox>
+    </right>
+</BorderPane>

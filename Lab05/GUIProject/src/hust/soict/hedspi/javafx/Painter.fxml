@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="hust.soict.hedspi.javafx.PainterController">
+    <left>
+        <VBox spacing="8">
+            <Button text="Pen" onAction="#activatePen" />
+            <Button text="Eraser" onAction="#activateEraser" />
+            <Button text="Clear" onAction="#clear" />
+        </VBox>
+    </left>
+    <center>
+        <Pane fx:id="drawingArea" prefHeight="420" prefWidth="640" />
+    </center>
+</BorderPane>

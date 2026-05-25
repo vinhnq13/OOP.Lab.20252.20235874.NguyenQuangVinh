@@ -1,0 +1,8 @@
+Question 1: What GUI screens are implemented for AIMS?
+The Store screen is implemented with Swing. The Cart screen is implemented as a Swing screen for easy execution and also includes cart.fxml as the JavaFX/SceneBuilder layout required by the lab.
+
+Question 2: Where is exception handling applied?
+PlayerException is defined in hust.soict.hedspi.aims.exception. DVD, Track and CD play() methods raise PlayerException for non-positive lengths, and callers catch it when playing media.
+
+Question 3: What optional GUI features are omitted?
+Search media in store, remove media from store from GUI, sort media in GUI, and lucky item are optional in the lab and are still available in the console/domain layer where applicable.
