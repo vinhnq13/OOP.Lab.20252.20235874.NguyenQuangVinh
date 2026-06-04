@@ -1,0 +1,88 @@
+classDiagram
+    class Media {
+        <<abstract>>
+        -int id
+        -String title
+        -String category
+        -float cost
+    }
+    class Disc {
+        <<abstract>>
+        -String director
+        -int length
+    }
+    class Book
+    class DigitalVideoDisc {
+        +play() throws PlayerException
+    }
+    class CompactDisc {
+        -String artist
+        -ArrayList~Track~ tracks
+        +play() throws PlayerException
+    }
+    class Track {
+        -String title
+        -int length
+        +play() throws PlayerException
+    }
+    class Playable {
+        <<interface>>
+        +play() throws PlayerException
+    }
+    class PlayerException {
+        +PlayerException(String)
+    }
+    class Cart {
+        -ArrayList~Media~ itemsOrdered
+        +addMedia(Media) boolean
+        +removeMedia(Media) boolean
+        +play(Media) void
+    }
+    class Store {
+        -ArrayList~Media~ itemsInStore
+        +addMedia(Media) boolean
+        +removeMedia(Media) boolean
+    }
+    class StoreScreen {
+        -Store store
+        -Cart cart
+        +refreshStore() void
+    }
+    class MediaStore {
+        -Media media
+        -Cart cart
+    }
+    class CartScreen {
+        -Cart cart
+        +refreshCart() void
+    }
+    class AddItemToStoreScreen {
+        <<abstract>>
+        -Store store
+        +saveMedia() void
+    }
+    class AddBookToStoreScreen
+    class AddCompactDiscToStoreScreen
+    class AddDigitalVideoDiscToStoreScreen
+
+    Media <|-- Book
+    Media <|-- Disc
+    Disc <|-- DigitalVideoDisc
+    Disc <|-- CompactDisc
+    Playable <|.. DigitalVideoDisc
+    Playable <|.. CompactDisc
+    Playable <|.. Track
+    CompactDisc "1" o-- "*" Track
+    Cart "1" o-- "*" Media
+    Store "1" o-- "*" Media
+    Playable ..> PlayerException
+    StoreScreen ..> Store
+    StoreScreen ..> Cart
+    StoreScreen ..> MediaStore
+    MediaStore ..> Media
+    MediaStore ..> Cart
+    CartScreen ..> Cart
+    AddItemToStoreScreen ..> Store
+    AddItemToStoreScreen <|-- AddBookToStoreScreen
+    AddItemToStoreScreen <|-- AddCompactDiscToStoreScreen
+    AddItemToStoreScreen <|-- AddDigitalVideoDiscToStoreScreen

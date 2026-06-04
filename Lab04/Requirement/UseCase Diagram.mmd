@@ -1,0 +1,29 @@
+flowchart LR
+    Customer["Customer"]
+    Manager["Store Manager"]
+    ViewStore(("View store"))
+    ViewDetails(("See media details"))
+    AddToCart(("Add media to cart"))
+    PlayMedia(("Play media"))
+    ViewCart(("See current cart"))
+    FilterCart(("Filter cart by ID/title"))
+    SortCart(("Sort cart by title/cost"))
+    RemoveCart(("Remove media from cart"))
+    PlaceOrder(("Place order"))
+    UpdateStore(("Update store"))
+    AddMedia(("Add Book/CD/DVD"))
+    RemoveStore(("Remove media from store"))
+
+    Customer --> ViewStore
+    Customer --> ViewCart
+    ViewStore --> ViewDetails
+    ViewStore --> AddToCart
+    ViewStore --> PlayMedia
+    ViewCart --> FilterCart
+    ViewCart --> SortCart
+    ViewCart --> RemoveCart
+    ViewCart --> PlayMedia
+    ViewCart --> PlaceOrder
+    Manager --> UpdateStore
+    UpdateStore --> AddMedia
+    UpdateStore --> RemoveStore

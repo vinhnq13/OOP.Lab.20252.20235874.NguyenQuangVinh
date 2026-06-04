@@ -1,0 +1,29 @@
+flowchart LR
+    Customer["Customer"]
+    Manager["Store Manager"]
+    OpenStore(("Open View Store screen"))
+    ViewDetails(("See media details"))
+    AddToCart(("Add media to cart"))
+    PlayMedia(("Play media"))
+    OpenCart(("Open View Cart screen"))
+    RemoveCart(("Remove media from cart"))
+    PlaceOrder(("Place order"))
+    UpdateStore(("Open Update Store menu"))
+    AddBook(("Add Book screen"))
+    AddCD(("Add CD screen"))
+    AddDVD(("Add DVD screen"))
+    HandleException(("Show play error dialog"))
+
+    Customer --> OpenStore
+    OpenStore --> ViewDetails
+    OpenStore --> AddToCart
+    OpenStore --> PlayMedia
+    Customer --> OpenCart
+    OpenCart --> PlayMedia
+    OpenCart --> RemoveCart
+    OpenCart --> PlaceOrder
+    PlayMedia --> HandleException
+    Manager --> UpdateStore
+    UpdateStore --> AddBook
+    UpdateStore --> AddCD
+    UpdateStore --> AddDVD
