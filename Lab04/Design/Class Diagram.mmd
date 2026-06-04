@@ -1,0 +1,87 @@
+classDiagram
+    class Media {
+        <<abstract>>
+        -int id
+        -String title
+        -String category
+        -float cost
+        +getId() int
+        +getTitle() String
+        +getCategory() String
+        +getCost() float
+        +isMatch(String) boolean
+        +equals(Object) boolean
+        +toString() String
+    }
+    class Disc {
+        <<abstract>>
+        -String director
+        -int length
+        +getDirector() String
+        +getLength() int
+    }
+    class Book {
+        -ArrayList~String~ authors
+        +addAuthor(String) void
+        +removeAuthor(String) void
+        +getAuthors() List~String~
+        +toString() String
+    }
+    class DigitalVideoDisc {
+        +play() void
+        +toString() String
+    }
+    class CompactDisc {
+        -String artist
+        -ArrayList~Track~ tracks
+        +addTrack(Track) void
+        +removeTrack(Track) void
+        +getLength() int
+        +play() void
+        +toString() String
+    }
+    class Track {
+        -String title
+        -int length
+        +play() void
+        +equals(Object) boolean
+    }
+    class Playable {
+        <<interface>>
+        +play() void
+    }
+    class Cart {
+        -ArrayList~Media~ itemsOrdered
+        +addMedia(Media) boolean
+        +removeMedia(Media) boolean
+        +totalCost() float
+        +searchById(int) Media
+        +searchByTitle(String) List~Media~
+        +sortByTitleCost() void
+        +sortByCostTitle() void
+    }
+    class Store {
+        -ArrayList~Media~ itemsInStore
+        +addMedia(Media) boolean
+        +removeMedia(Media) boolean
+        +search(String) Media
+        +printStore() void
+    }
+    class MediaComparatorByTitleCost
+    class MediaComparatorByCostTitle
+    class Aims
+
+    Media <|-- Book
+    Media <|-- Disc
+    Disc <|-- DigitalVideoDisc
+    Disc <|-- CompactDisc
+    Playable <|.. DigitalVideoDisc
+    Playable <|.. CompactDisc
+    Playable <|.. Track
+    CompactDisc "1" o-- "*" Track
+    Cart "1" o-- "*" Media
+    Store "1" o-- "*" Media
+    Media ..> MediaComparatorByTitleCost
+    Media ..> MediaComparatorByCostTitle
+    Aims ..> Cart
+    Aims ..> Store
